@@ -38,33 +38,28 @@
 # SECTION 1: PACKAGE INSTALLATION (uncomment if needed)
 # ============================================================================
 
-# if (!require("BiocManager", quietly = TRUE))
-#   install.packages("BiocManager")
-#
-# BiocManager::install(c(
-#   "DESeq2",
-#   "org.Hs.eg.db",
-#   "AnnotationDbi",
-#   "clusterProfiler",
-#   "DOSE",
-#   "pathview",
-#   "EnsDb.Hsapiens.v86",
-#   "GOfuncR",
-#   "ReactomePA"
-# ))
-#
-# install.packages(c(
-#   "tidyverse",
-#   "tidyr",
-#   "pathfindR",
-#   "igraph",
-#   "msigdbr"
-# ))
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("DESeq2")
+BiocManager::install("AnnotationDbi")
+BiocManager::install("org.Hs.eg.db")
+BiocManager::install("clusterProfiler")
+BiocManager::install("DOSE")
+BiocManager::install("pathview")
+BiocManager::install("EnsDb.Hsapiens.v86")
+BiocManager::install("pathfindR")
+BiocManager::install("GOfuncR")
+BiocManager::install("ReactomePA")
+BiocManager::install("msigdbr")
+install.packages("igraph")
+install.packages("tidyverse")
 
 # ============================================================================
 # SECTION 2: LOAD REQUIRED LIBRARIES
 # ============================================================================
 
+library(org.Hs.eg.db)
 suppressPackageStartupMessages({
   library(ggplot2)
   library(DESeq2)
@@ -89,7 +84,7 @@ suppressPackageStartupMessages({
 
 # Statistical thresholds
 PVALUE_CUTOFF <- 0.05
-LOG2FC_CUTOFF <- 1
+LOG2FC_CUTOFF <- 2
 
 # Visualization parameters
 PLOT_WIDTH <- 400
