@@ -109,11 +109,11 @@ MSIGDB_COLLECTIONS <- c('H', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8')
 # If your csv has headers please switch the variable header to TRUE
 
 comparisons <- read.csv(
-    file = "/Users/sebastiansolano/Desktop/prueba/comparisons.csv", # replace the path with you current file location
+    file = "path.csv", # replace the path with you current file location
     header = FALSE,
     , check.names = FALSE
   )
-comparison_idx=1
+
 # ============================================================================
 # SECTION 5: MAIN ANALYSIS LOOP
 # ============================================================================
