@@ -59,7 +59,6 @@ install.packages("tidyverse")
 # SECTION 2: LOAD REQUIRED LIBRARIES
 # ============================================================================
 
-library(org.Hs.eg.db)
 suppressPackageStartupMessages({
   library(ggplot2)
   library(DESeq2)
