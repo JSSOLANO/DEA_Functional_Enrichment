@@ -106,19 +106,14 @@ MSIGDB_COLLECTIONS <- c('H', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8')
 # SECTION 4: LOAD INPUT DATA
 # ============================================================================
 
-# Parse command line arguments or use default file
-args <- commandArgs(trailingOnly = TRUE)
+# If your csv has headers please switch the variable header to TRUE
 
-if (length(args) > 0) {
-  comparisons <- read.csv(file = args[1], header = TRUE)
-} else {
-  # Default comparison file (update path as needed)
-  comparisons <- read.csv(
-    file = "comparisons.csv",
-    header = TRUE
+comparisons <- read.csv(
+    file = "/Users/sebastiansolano/Desktop/prueba/comparisons.csv", # replace the path with you current file location
+    header = FALSE,
+    , check.names = FALSE
   )
-}
-
+comparison_idx=1
 # ============================================================================
 # SECTION 5: MAIN ANALYSIS LOOP
 # ============================================================================
@@ -290,9 +285,7 @@ for (comparison_idx in 1:nrow(comparisons)) {
 
   cat("Annotating genes...\n")
 
-  genes_df <- results_significant %>%
-    rownames_to_column(var = "gene") %>%
-    as_tibble()
+  genes_df <- as.data.frame(results_significant)
 
   # Map ENSEMBL IDs to gene symbols and other annotations
   annotations <- AnnotationDbi::select(
@@ -307,7 +300,9 @@ for (comparison_idx in 1:nrow(comparisons)) {
   annotations <- na.omit(annotations)
 
   # Merge annotations with expression data
-  colnames(genes_df)[1] <- "ENSEMBL"
+  genes_df <- genes_df %>%
+  rename( ENSEMBL= gene) 
+
   annotated_genes <- merge(annotations, genes_df, by = "ENSEMBL")
 
   # Separate upregulated and downregulated genes
